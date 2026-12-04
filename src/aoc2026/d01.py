@@ -1,3 +1,5 @@
+"""Day 1: Dusty Shed"""
+
 import itertools
 from pathlib import Path
 

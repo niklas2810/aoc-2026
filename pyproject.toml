@@ -11,3 +11,10 @@ dev = [
     "ruff>=0.17.6",
     "ty>=1.1.0",
 ]
+
+[project.scripts]
+aoc2026 = "aoc2026:main"
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11"]
+build-backend = "uv_build"

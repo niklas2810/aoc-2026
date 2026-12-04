@@ -1,9 +1,8 @@
 import itertools
+from pathlib import Path
 
-in_file = "inputs/real/01.txt"
 
-
-def main():
+def run(in_file: Path):
     ids = {}
 
     with open(in_file, mode='r', encoding='utf-8') as f:
@@ -29,9 +28,3 @@ def main():
         print(id)
         mul *= id
     print("=",mul, "(P02)")
-        
-
-
-
-if __name__ == "__main__":
-    main()

@@ -19,13 +19,13 @@ def main():
                 ids[id] += 1
     
     mul = 1
-    for id in itertools.islice(sorted(ids, key=ids.get, reverse=True), 3):
+    for id in itertools.islice(sorted(ids, key=ids.__getitem__, reverse=True), 3):
         print(id)
         mul *= id
     print("=",mul, "(P01)")
 
     mul = 1
-    for id in itertools.islice(sorted(ids, key=ids.get), 3):
+    for id in itertools.islice(sorted(ids, key=ids.__getitem__), 3):
         print(id)
         mul *= id
     print("=",mul, "(P02)")

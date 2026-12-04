@@ -10,4 +10,5 @@ wheels/
 .venv
 
 # You are not supposed to commit your inputs
-inputs/
+inputs/*/*
+!inputs/*/.gitkeep

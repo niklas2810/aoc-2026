@@ -53,7 +53,7 @@ def solve_p1(buttons: list[Button]) -> int:
     return sum(set(generate_options(buttons)))
 
 def solve_p2(buttons: list[Button]) -> int:
-    sys.setrecursionlimit(100_000) # Yes, I'm serious.
+    sys.setrecursionlimit(5_000) # Yes, I'm serious.
     return sum(generate_options_p2(buttons, {0}))
 
 def run(in_file: Path):

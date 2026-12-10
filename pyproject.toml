@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "z3-solver>=5.5.0.0",
+]
 
 [dependency-groups]
 dev = [

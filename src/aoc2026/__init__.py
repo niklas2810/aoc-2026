@@ -27,7 +27,7 @@ def main():
     importlib.import_module(module).run(in_file)
 
 
-DAY_TEMPLATE = '''"""{name}"""
+DAY_TEMPLATE = '''"""Day {day}: {title}"""
 
 from pathlib import Path
 
@@ -40,11 +40,11 @@ def run(in_file: Path):
 def setup():
     parser = argparse.ArgumentParser(prog="setup")
     parser.add_argument("day", type=int)
-    parser.add_argument("name")
+    parser.add_argument("title")
     args = parser.parse_args()
 
     day_file = Path(__file__).parent / f"d{args.day:02d}.py"
     if day_file.exists():
         parser.error(f"{day_file} already exists")
-    day_file.write_text(DAY_TEMPLATE.format(name=args.name), encoding="utf-8")
+    day_file.write_text(DAY_TEMPLATE.format(day=args.day, title=args.title), encoding="utf-8")
     print(f"created {day_file}")

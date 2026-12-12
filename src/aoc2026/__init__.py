@@ -46,5 +46,7 @@ def setup():
     day_file = Path(__file__).parent / f"d{args.day:02d}.py"
     if day_file.exists():
         parser.error(f"{day_file} already exists")
-    day_file.write_text(DAY_TEMPLATE.format(day=args.day, title=args.title), encoding="utf-8")
+    day_file.write_text(
+        DAY_TEMPLATE.format(day=args.day, title=args.title), encoding="utf-8"
+    )
     print(f"created {day_file}")

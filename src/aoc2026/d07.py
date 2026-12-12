@@ -1,4 +1,5 @@
 """Day 7: Lava Flows"""
+
 from pathlib import Path
 
 import z3
@@ -27,8 +28,7 @@ def run(in_file: Path) -> None:
                 solver.add(p(name)[0] == x, p(name)[1] == y)
             case [name, "is", delta, "from", rel]:
                 dx, dy = map(int, delta.split(","))
-                solver.add(p(name)[0] == p(rel)[0] + dx,
-                           p(name)[1] == p(rel)[1] + dy)
+                solver.add(p(name)[0] == p(rel)[0] + dx, p(name)[1] == p(rel)[1] + dy)
             case [name, "is", "between", a, "and", b]:
                 for i in (0, 1):
                     solver.add(2 * p(name)[i] == p(a)[i] + p(b)[i])
@@ -36,7 +36,7 @@ def run(in_file: Path) -> None:
                 raise ValueError(f"Unknown statement: {line}")
 
         result = solver.check()
-    
+
     assert result == z3.sat, (result, solver.reason_unknown())
     model = solver.model()
 
